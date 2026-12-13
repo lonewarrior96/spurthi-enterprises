@@ -1,0 +1,16 @@
+{
+  "name": "Spurthi Enterprises",
+  "short_name": "Spurthi",
+  "description": "Corrugated boxes, custom cartons and packaging materials in Bengaluru.",
+  "start_url": "../",
+  "scope": "../",
+  "display": "standalone",
+  "orientation": "any",
+  "theme_color": "#111212",
+  "background_color": "#111212",
+  "icons": [
+    {"src": "img/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "img/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "img/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}

@@ -19,18 +19,26 @@ var SPURTHI_CONFIG = {
   /* Mobile menu */
   var mb = $('menubtn'), nl = $('navlinks');
   if (mb && nl) {
-    mb.addEventListener('click', function () {
-      var o = nl.classList.toggle('open');
-      mb.setAttribute('aria-expanded', String(o));
-    });
-    nl.addEventListener('click', function (e) {
-      if (e.target.tagName === 'A') { nl.classList.remove('open'); mb.setAttribute('aria-expanded', 'false'); }
-    });
+    var hdr = mb.closest('header');
+    var setMenu = function (open, back) {
+      nl.classList.toggle('open', open);
+      mb.setAttribute('aria-expanded', String(open));
+      mb.textContent = open ? 'Close' : 'Menu';
+      if (!open && back) mb.focus();
+    };
+    mb.addEventListener('click', function () { setMenu(!nl.classList.contains('open')); });
+    nl.addEventListener('click', function (e) { if (e.target.closest('a')) setMenu(false); });
     document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape' && nl.classList.contains('open')) {
-        nl.classList.remove('open'); mb.setAttribute('aria-expanded', 'false'); mb.focus();
-      }
+      if (e.key === 'Escape' && nl.classList.contains('open')) setMenu(false, true);
     });
+    /* An open menu is a disclosure, not a dialog: tapping outside or tabbing out of the header closes it. */
+    document.addEventListener('pointerdown', function (e) {
+      if (nl.classList.contains('open') && !hdr.contains(e.target)) setMenu(false);
+    });
+    hdr.addEventListener('focusout', function (e) {
+      if (nl.classList.contains('open') && e.relatedTarget && !hdr.contains(e.relatedTarget)) setMenu(false);
+    });
+    matchMedia('(min-width: 901px)').addEventListener('change', function () { setMenu(false); });
   }
 
   function toast(msg) {
@@ -105,7 +113,11 @@ var SPURTHI_CONFIG = {
     var el = e.target, er = errFor(el);
     el.setAttribute('aria-invalid', 'true');
     if (er) { er.textContent = el.dataset.msg || el.validationMessage; er.hidden = false; }
-    if (!focused) { focused = true; el.focus(); setTimeout(function () { focused = false; }); }
+    if (!focused) {
+      focused = true; el.focus({ preventScroll: true });
+      el.scrollIntoView({ block: 'center', behavior: reduced ? 'auto' : 'smooth' });
+      setTimeout(function () { focused = false; });
+    }
   }, true);
   function clearErr(e) {
     var el = e.target, er = errFor(el);

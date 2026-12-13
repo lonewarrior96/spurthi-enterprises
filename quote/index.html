@@ -9,6 +9,10 @@
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#111212">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+<link rel="manifest" href="../assets/manifest.webmanifest">
+<meta name="apple-mobile-web-app-title" content="Spurthi">
+<meta name="mobile-web-app-capable" content="yes">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Spurthi Enterprises">
 <meta property="og:locale" content="en_IN">
@@ -63,9 +67,9 @@
 <fieldset>
 <legend>Box size in mm (inside, length × width × height)</legend>
 <div class="dims">
-<div><label for="len">Length</label><input id="len" name="len" type="number" inputmode="numeric" min="1" step="1" placeholder="400" required data-err="size-err" data-msg="Enter length, width and height in mm, or choose “I will send a drawing”" aria-describedby="size-err"></div>
-<div><label for="wid">Width</label><input id="wid" name="wid" type="number" inputmode="numeric" min="1" step="1" placeholder="300" required data-err="size-err" data-msg="Enter length, width and height in mm, or choose “I will send a drawing”" aria-describedby="size-err"></div>
-<div><label for="hgt">Height</label><input id="hgt" name="hgt" type="number" inputmode="numeric" min="1" step="1" placeholder="200" required data-err="size-err" data-msg="Enter length, width and height in mm, or choose “I will send a drawing”" aria-describedby="size-err"></div>
+<div><label for="len">Length</label><input id="len" name="len" type="number" inputmode="numeric" enterkeyhint="next" autocomplete="off" min="1" step="1" placeholder="400" required data-err="size-err" data-msg="Enter length, width and height in mm, or choose “I will send a drawing”" aria-describedby="size-err"></div>
+<div><label for="wid">Width</label><input id="wid" name="wid" type="number" inputmode="numeric" enterkeyhint="next" autocomplete="off" min="1" step="1" placeholder="300" required data-err="size-err" data-msg="Enter length, width and height in mm, or choose “I will send a drawing”" aria-describedby="size-err"></div>
+<div><label for="hgt">Height</label><input id="hgt" name="hgt" type="number" inputmode="numeric" enterkeyhint="next" autocomplete="off" min="1" step="1" placeholder="200" required data-err="size-err" data-msg="Enter length, width and height in mm, or choose “I will send a drawing”" aria-describedby="size-err"></div>
 </div>
 <label class="check"><input type="checkbox" id="drawing" name="drawing" value="yes"> I will send a drawing</label>
 <p class="err" id="size-err" hidden></p>
@@ -84,7 +88,7 @@
 </div>
 <div>
 <label for="quantity">Quantity</label>
-<input id="quantity" name="quantity" type="number" inputmode="numeric" min="1" step="1" placeholder="For example 1000" required data-msg="Enter the number of boxes you need" aria-describedby="quantity-err">
+<input id="quantity" name="quantity" type="number" inputmode="numeric" enterkeyhint="next" autocomplete="off" min="1" step="1" placeholder="For example 1000" required data-msg="Enter the number of boxes you need" aria-describedby="quantity-err">
 <p class="err" id="quantity-err" hidden></p>
 </div>
 </div>
@@ -97,12 +101,12 @@
 <p class="err" id="print-err" hidden></p>
 </fieldset>
 <div class="pair">
-<div><label for="name">Your name</label><input id="name" name="name" autocomplete="name" required data-msg="Enter your name" aria-describedby="name-err"><p class="err" id="name-err" hidden></p></div>
-<div><label for="phone">Phone or WhatsApp number</label><input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" pattern="[0-9+\s\(\)\-]{7,}" required data-msg="Enter a phone number we can call" aria-describedby="phone-err"><p class="err" id="phone-err" hidden></p></div>
+<div><label for="name">Your name</label><input id="name" name="name" autocomplete="name" autocapitalize="words" enterkeyhint="next" required data-msg="Enter your name" aria-describedby="name-err"><p class="err" id="name-err" hidden></p></div>
+<div><label for="phone">Phone or WhatsApp number</label><input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" enterkeyhint="next" pattern="[0-9+\s\(\)\-]{7,}" required data-msg="Enter a phone number we can call" aria-describedby="phone-err"><p class="err" id="phone-err" hidden></p></div>
 </div>
 <div class="pair">
-<div><label for="company">Company (optional)</label><input id="company" name="company" autocomplete="organization"></div>
-<div><label for="email">Email (optional)</label><input id="email" name="email" type="email" autocomplete="email" data-msg="Enter a valid email address, or leave it empty" aria-describedby="email-err"><p class="err" id="email-err" hidden></p></div>
+<div><label for="company">Company (optional)</label><input id="company" name="company" autocomplete="organization" autocapitalize="words" enterkeyhint="next"></div>
+<div><label for="email">Email (optional)</label><input id="email" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="next" data-msg="Enter a valid email address, or leave it empty" aria-describedby="email-err"><p class="err" id="email-err" hidden></p></div>
 </div>
 <div>
 <label for="details">Notes (optional)</label>

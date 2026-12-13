@@ -184,6 +184,7 @@ def main():
             "WA_TEXT": wa_text,
             "ROBOTS": pg.get("robots", "index, follow"),
             "JSONLD": jsonld(pg.get("schema", "")),
+            "PRELOAD": (f'\n<link rel="preload" as="image" href="{root}assets/img/hero-corrugated.webp" type="image/webp" fetchpriority="high">' if pg.get("preloadhero") else ""),
             "EXTRA_JS": f'<script src="{root}assets/studio.js" defer></script>' if pg.get("studio") else "",
             "PLY3": ply_svg(3), "PLY5": ply_svg(5), "PLY7": ply_svg(7),
         })
