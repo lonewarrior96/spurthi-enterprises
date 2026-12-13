@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><link rel="icon" href="data:,"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Spurthi Enterprises makes corrugated boxes, custom cartons and packaging materials in Bengaluru. Over 30 years supplying garment, distillery, electronics, printing and agarbatti businesses."><title>Spurthi Enterprises | Corrugated boxes and packaging, Bengaluru</title><style>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><link rel="icon" href="data:,"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="description" content="Spurthi Enterprises makes corrugated boxes, custom cartons and packaging materials in Bengaluru. Over 30 years supplying garment, distillery, electronics, printing and agarbatti businesses."><title>Spurthi Enterprises | Corrugated boxes and packaging, Bengaluru</title><style>
 :root{--bg:#111212;--dark:#242820;--paper:#f7f5f0;--paper2:#eae9e2;--ink:#22241f;--muted:#5f6258;--line:#d8d6ce;--accent:#94633f;--kraft:#d2ad82;--dtext:#f4f1e8;--dmuted:#b9bdad;--ease:cubic-bezier(.22,1,.36,1);--gut:clamp(24px,5.4vw,84px)}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -185,6 +185,16 @@ canvas:active{cursor:grabbing}
 .foot a{color:#e9e5d9}
 .toast{position:fixed;bottom:20px;right:20px;z-index:10;background:#333a2c;color:#fff;padding:16px 20px;font-size:14px;opacity:0;transform:translateY(8px);transition:opacity .2s var(--ease),transform .2s var(--ease);pointer-events:none}
 .toast.show{opacity:1;transform:none}
+.stickybar{display:none}
+@media(max-width:720px){
+.stickybar{position:fixed;left:0;right:0;bottom:0;z-index:9;display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:12px 16px calc(12px + env(safe-area-inset-bottom));padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right));background:var(--bg);border-top:1px solid #ffffff21;transition:transform .2s var(--ease)}
+.stickybar.away{transform:translateY(100%);visibility:hidden;transition:transform .2s var(--ease),visibility 0s .2s}
+.stickybar a{display:flex;align-items:center;justify-content:center;height:48px;font-size:14px;font-weight:600;border:1px solid #e6d7c4;color:#f4f1e9}
+.stickybar a.wa{background:#e6d7c4;color:#171713}
+.stickybar a:focus-visible{outline-color:var(--kraft)}
+.foot{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
+.toast{bottom:calc(88px + env(safe-area-inset-bottom));right:16px;left:16px}
+}
 @media(max-width:1000px){
 .navlinks{gap:20px}.nav .wrap{gap:16px}
 .hero-layout{min-height:620px}
@@ -332,7 +342,8 @@ canvas:active{cursor:grabbing}
 <button type="button" class="pill outline" id="copy">Copy box specification <svg class="arrow" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9l6-6M4 3h5v5"/></svg></button>
 <a class="pill outline" href="#studio">Configure your box <svg class="arrow" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9l6-6M4 3h5v5"/></svg></a>
 </div>
-</form></div></section></main><footer class="foot"><div class="wrap"><span>Spurthi Enterprises · Bengaluru, India</span><span> <a href="#home">Back to top</a></span></div></footer><div class="toast" role="status" id="toast"></div><script>
+</form></div></section></main><footer class="foot"><div class="wrap"><span>Spurthi Enterprises · Bengaluru, India</span><span> <a href="#home">Back to top</a></span></div></footer><div class="stickybar" id="stickybar" aria-label="Contact"><a href="tel:+919845141431">Call</a><a class="wa" href="https://wa.me/919845141431" target="_blank" rel="noopener">WhatsApp</a></div>
+<div class="toast" role="status" id="toast"></div><script>
 const $=id=>document.getElementById(id), reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;const mb=$('menubtn'),nl=$('navlinks');mb.onclick=()=>{const o=nl.classList.toggle('open');mb.setAttribute('aria-expanded',o)};nl.addEventListener('click',e=>{if(e.target.tagName==='A'){nl.classList.remove('open');mb.setAttribute('aria-expanded','false')}});
 const cv=$('boxCanvas'),ctx=cv.getContext('2d');let W=0,H=0,dpr=1,yaw=-.69,pitch=.43,userYaw=0,userPitch=0,target=1,exp=1,play=false,start=0,playFrom=0,reverse=false,started=false,visible=false,dirty=true;let L=400,B=300,D=200,ply=3;let faces=[],cx,cy,scale;const grain=document.createElement('canvas');grain.width=grain.height=120;const gc=grain.getContext('2d');let seed=1357;for(let i=0;i<4900;i++){seed=(seed*16807)%2147483647;let gx=seed%120;seed=(seed*16807)%2147483647;let gy=seed%120;gc.fillStyle=i%2?'rgba(255,255,255,.035)':'rgba(69,40,15,.055)';gc.fillRect(gx,gy,1,1+(i%3===0?2:0))}const texture=ctx.createPattern(grain,'repeat');
 function resize(){let r=cv.getBoundingClientRect();W=r.width;H=r.height;dpr=Math.min(devicePixelRatio||1,2);cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);dirty=true}new ResizeObserver(resize).observe(cv);
@@ -384,4 +395,4 @@ form.addEventListener('invalid',e=>{e.preventDefault();const el=e.target,er=errF
 const clearErr=e=>{const el=e.target;if(!errFor(el))return;const grp=el.dataset.err?form.querySelectorAll('[data-err="'+el.dataset.err+'"]'):[el];if(el.checkValidity()){el.removeAttribute('aria-invalid');if([...grp].every(x=>x.checkValidity())){grp.forEach(x=>x.removeAttribute('aria-invalid'));errFor(el).hidden=true}}};
 form.addEventListener('input',clearErr);form.addEventListener('change',clearErr);
 const enquiryLines=()=>{const v=n=>form.elements[n].value.trim();const l=['Hello Spurthi Enterprises, I would like a quote.','Product: '+v('interest'),'Box size: '+v('len')+' × '+v('wid')+' × '+v('hgt')+' mm (L × W × H)','Ply: '+v('ply'),'Quantity: '+v('quantity'),'Printing: '+form.elements.print.value,'Name: '+v('name'),'Company: '+v('company'),'Phone: '+v('phone')];if(v('details'))l.push('Notes: '+v('details'));return l};
-form.addEventListener('submit',e=>{e.preventDefault();const text=enquiryLines().join('\n'),toast=$('toast');let msg;if(e.submitter&&e.submitter.dataset.channel==='email'){location.href='mailto:spurthienterprises3v@rediffmail.com?subject='+encodeURIComponent('Packaging enquiry')+'&body='+encodeURIComponent(text);msg='Email draft opened. Nothing is sent until you send it.'}else{window.open('https://wa.me/919845141431?text='+encodeURIComponent(text),'_blank','noopener');msg='WhatsApp opened with your enquiry. Press send there to submit it.'}toast.textContent=msg;toast.classList.add('show');setTimeout(()=>toast.classList.remove('show'),4000)});</script></body></html>
+form.addEventListener('submit',e=>{e.preventDefault();const text=enquiryLines().join('\n'),toast=$('toast');let msg;if(e.submitter&&e.submitter.dataset.channel==='email'){location.href='mailto:spurthienterprises3v@rediffmail.com?subject='+encodeURIComponent('Packaging enquiry')+'&body='+encodeURIComponent(text);msg='Email draft opened. Nothing is sent until you send it.'}else{window.open('https://wa.me/919845141431?text='+encodeURIComponent(text),'_blank','noopener');msg='WhatsApp opened with your enquiry. Press send there to submit it.'}toast.textContent=msg;toast.classList.add('show');setTimeout(()=>toast.classList.remove('show'),4000)});const sb=$('stickybar');if('IntersectionObserver'in window)new IntersectionObserver(es=>sb.classList.toggle('away',es[0].isIntersecting)).observe($('quoteForm'));</script></body></html>
