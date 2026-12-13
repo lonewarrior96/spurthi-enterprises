@@ -47,9 +47,8 @@ img{display:block;max-width:100%}
 .hero .experience{display:inline-flex;align-items:center;gap:12px;margin-top:32px;color:var(--kraft);font-size:14px}
 .hero .experience:before{content:'';width:20px;height:1px;background:currentColor}
 .hero .experience:hover{text-decoration:underline;text-underline-offset:4px}
-.hero-visual{align-self:stretch;position:relative;isolation:isolate;min-width:0;overflow:hidden;margin-right:calc(-1 * var(--gut))}
-.hero-visual .macro{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:61% 45%;mask-image:linear-gradient(90deg,transparent,#000 13%)}
-.hero-visual:after{content:'';position:absolute;inset:0;background:linear-gradient(0deg,color-mix(in srgb,var(--bg) 33%,transparent),transparent 20%);pointer-events:none}
+.hero-visual{align-self:stretch;position:relative;min-width:0;overflow:hidden;margin-right:calc(-1 * var(--gut))}
+.hero-visual .macro{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 45%;mix-blend-mode:lighten}
 .figure-label{position:absolute;right:var(--gut);bottom:24px;z-index:1;color:#f5e9d9;font-size:12px}
 .hero-bottom{color:#a8aaa0;border-top:1px solid #ffffff20;padding:20px 0;display:flex;justify-content:space-between;gap:16px;font-size:13px}
 .hero-bottom a{color:var(--tint);display:inline-flex;gap:8px;align-items:center}
@@ -245,7 +244,7 @@ canvas:active{cursor:grabbing}
 .pill.outline{padding:8px 0}
 .hero .experience{margin-top:24px}
 .hero-visual{height:340px;margin-left:calc(-1 * var(--gut));margin-right:calc(-1 * var(--gut))}
-.hero-visual .macro{object-position:55% 35%;mask-image:linear-gradient(180deg,transparent,#000 9%)}
+.hero-visual .macro{object-position:55% 35%}
 .figure-label{bottom:16px}
 .hero-bottom{font-size:12px;flex-direction:column;align-items:flex-start}
 .products,.studio,.process,.contact,.heritage,.board{padding:64px 0}
