@@ -198,6 +198,8 @@ def main():
         body = render(pg["_body"], tokens, pg["_src"])
         doc = ('<!doctype html>\n<html lang="en-IN"><head>\n' + tokens["HEAD"] + '\n</head>\n<body>\n'
                + tokens["HEADER"] + '\n<main id="main">\n' + body + '\n</main>\n' + tokens["FOOTER"] + '\n</body></html>\n')
+        # OWNER notes are for the source only; keep them out of the published pages.
+        doc = re.sub(r"[ \t]*<!-- OWNER:.*?-->\n?", "", doc, flags=re.S)
         target = os.path.join(out, "404.html" if is404 else os.path.join(path, "index.html"))
         os.makedirs(os.path.dirname(target), exist_ok=True)
         open(target, "w", encoding="utf-8").write(doc)

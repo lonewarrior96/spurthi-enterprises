@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://OWNER.github.io/REPO/sitemap.xml
+Sitemap: https://lonewarrior96.github.io/spurthi-enterprises/sitemap.xml
