@@ -1,0 +1,227 @@
+/* Spurthi Enterprises: shared behaviour (menu, contact bar, quote form). */
+
+/* CONFIG: the one place to set up the enquiry backend.
+   Paste the Google Apps Script web app URL between the quotes (see apps-script/SETUP.md).
+   While APPS_SCRIPT_URL is empty, the quote form skips saving and goes straight to WhatsApp. */
+var SPURTHI_CONFIG = {
+  APPS_SCRIPT_URL: '',
+  WHATSAPP_NUMBER: '919845141431',
+  EMAIL: 'spurthienterprises3v@gmail.com',
+  MIN_FILL_MS: 3000
+};
+
+(function () {
+  'use strict';
+  var $ = function (id) { return document.getElementById(id); };
+  var reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var loadedAt = Date.now();
+
+  /* Mobile menu */
+  var mb = $('menubtn'), nl = $('navlinks');
+  if (mb && nl) {
+    mb.addEventListener('click', function () {
+      var o = nl.classList.toggle('open');
+      mb.setAttribute('aria-expanded', String(o));
+    });
+    nl.addEventListener('click', function (e) {
+      if (e.target.tagName === 'A') { nl.classList.remove('open'); mb.setAttribute('aria-expanded', 'false'); }
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && nl.classList.contains('open')) {
+        nl.classList.remove('open'); mb.setAttribute('aria-expanded', 'false'); mb.focus();
+      }
+    });
+  }
+
+  function toast(msg) {
+    var t = $('toast');
+    if (!t) return;
+    t.textContent = msg;
+    t.classList.add('show');
+    setTimeout(function () { t.classList.remove('show'); }, 4000);
+  }
+
+  /* Quote form */
+  var form = $('quoteForm');
+  var sb = $('stickybar');
+  if (!form) return;
+
+  if (sb && 'IntersectionObserver' in window) {
+    new IntersectionObserver(function (es) { sb.classList.toggle('away', es[0].isIntersecting); }).observe(form);
+  }
+
+  var PRODUCTS = {
+    'corrugated-boxes': 'Corrugated boxes', 'custom-cartons': 'Custom cartons',
+    'printed-cartons': 'Custom cartons', 'packaging-materials': 'Packaging materials',
+    'other': 'Other / not sure'
+  };
+  var els = form.elements;
+  var drawing = $('drawing');
+  var dims = ['len', 'wid', 'hgt'].map(function (n) { return els[n]; });
+  var sentBox = $('sent');
+  var status = $('formStatus');
+
+  /* Preselect from the address: ?product=&ply=&print=&l=&w=&h= */
+  (function () {
+    var q = new URLSearchParams(location.search), ctx = [];
+    var p = q.get('product');
+    if (p) {
+      var m = PRODUCTS[p] || (/^[357]-ply/.test(p) ? 'Corrugated boxes' : '');
+      if (m) { els.interest.value = m; ctx.push(m); }
+      var pm = /^([357])-ply/.exec(p);
+      if (pm && !q.get('ply')) q.set('ply', pm[1]);
+    }
+    var ply = q.get('ply');
+    if (ply && ['3', '5', '7'].indexOf(ply) > -1) { els.ply.value = ply; ctx.push(ply + ' ply'); }
+    var pr = (q.get('print') || '').toLowerCase();
+    if (pr === 'printed' || pr === 'plain') {
+      els.print.value = pr === 'printed' ? 'Printed' : 'Plain';
+      ctx.push(pr);
+    }
+    ['l:len', 'w:wid', 'h:hgt'].forEach(function (pair) {
+      var k = pair.split(':'), v = parseInt(q.get(k[0]), 10);
+      if (v > 0 && v < 100000) els[k[1]].value = v;
+    });
+    if (ctx.length) {
+      var c = $('enquiryContext');
+      c.textContent = 'Selected: ' + ctx.join(', ');
+      c.hidden = false;
+    }
+  })();
+
+  /* Size fields are not needed when a drawing will be sent */
+  function syncDrawing() {
+    dims.forEach(function (d) { d.required = !drawing.checked; d.disabled = drawing.checked; });
+    if (drawing.checked) { dims.forEach(function (d) { d.removeAttribute('aria-invalid'); }); $('size-err').hidden = true; }
+  }
+  drawing.addEventListener('change', syncDrawing);
+  syncDrawing();
+
+  /* Validation messages */
+  var errFor = function (el) { return $(el.dataset.err || el.id + '-err'); };
+  var focused = false;
+  form.addEventListener('invalid', function (e) {
+    e.preventDefault();
+    var el = e.target, er = errFor(el);
+    el.setAttribute('aria-invalid', 'true');
+    if (er) { er.textContent = el.dataset.msg || el.validationMessage; er.hidden = false; }
+    if (!focused) { focused = true; el.focus(); setTimeout(function () { focused = false; }); }
+  }, true);
+  function clearErr(e) {
+    var el = e.target, er = errFor(el);
+    if (!er || !el.validity) return;
+    var grp = el.dataset.err ? form.querySelectorAll('[data-err="' + el.dataset.err + '"]') : [el];
+    if (el.validity.valid) {
+      el.removeAttribute('aria-invalid');
+      if ([].every.call(grp, function (x) { return x.validity.valid; })) {
+        [].forEach.call(grp, function (x) { x.removeAttribute('aria-invalid'); });
+        er.hidden = true;
+      }
+    }
+  }
+  form.addEventListener('input', clearErr);
+  form.addEventListener('change', clearErr);
+
+  function val(n) { return (els[n].value || '').trim(); }
+  function sizeText() {
+    return drawing.checked ? 'I will send a drawing' : val('len') + ' × ' + val('wid') + ' × ' + val('hgt') + ' mm (L × W × H)';
+  }
+  function enquiryText() {
+    var l = ['Hello Spurthi Enterprises, I would like a quote.',
+      'Product: ' + val('interest'),
+      'Box size: ' + sizeText(),
+      'Ply: ' + val('ply'),
+      'Quantity: ' + val('quantity'),
+      'Printing: ' + els.print.value,
+      'Name: ' + val('name')];
+    if (val('company')) l.push('Company: ' + val('company'));
+    l.push('Phone: ' + val('phone'));
+    if (val('email')) l.push('Email: ' + val('email'));
+    if (val('details')) l.push('Notes: ' + val('details'));
+    return l.join('\n');
+  }
+
+  function showSent(kind, text) {
+    var title = { sent: 'Enquiry sent', ready: 'Your enquiry is ready', error: 'The form could not be sent' }[kind];
+    var lead = {
+      sent: 'Your enquiry has been sent to Spurthi Enterprises. For a faster reply, continue on WhatsApp with the same details filled in.',
+      ready: 'Send it on WhatsApp so it reaches Spurthi Enterprises. The details are already filled in.',
+      error: 'Please send the same details on WhatsApp or by email instead.'
+    }[kind];
+    $('sentTitle').textContent = title;
+    $('sentText').textContent = lead;
+    $('sentMsg').textContent = text;
+    $('waBtn').href = 'https://wa.me/' + SPURTHI_CONFIG.WHATSAPP_NUMBER + '?text=' + encodeURIComponent(text);
+    $('mailBtn').href = 'mailto:' + SPURTHI_CONFIG.EMAIL + '?subject=' + encodeURIComponent('Packaging enquiry') + '&body=' + encodeURIComponent(text);
+    form.hidden = true;
+    sentBox.hidden = false;
+    sentBox.dataset.state = kind;
+    sentBox.focus();
+    sentBox.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
+  }
+
+  $('waBtn').addEventListener('click', function (e) {
+    e.preventDefault();
+    window.open(this.href, '_blank', 'noopener');
+  });
+  $('editBtn').addEventListener('click', function () {
+    sentBox.hidden = true;
+    form.hidden = false;
+    var b = $('sendBtn'); b.disabled = false;
+    els.interest.focus();
+  });
+
+  function post(text) {
+    var body = new URLSearchParams();
+    body.set('product', val('interest'));
+    body.set('length', drawing.checked ? '' : val('len'));
+    body.set('width', drawing.checked ? '' : val('wid'));
+    body.set('height', drawing.checked ? '' : val('hgt'));
+    body.set('drawing', drawing.checked ? 'Yes' : '');
+    body.set('ply', val('ply'));
+    body.set('quantity', val('quantity'));
+    body.set('printing', els.print.value);
+    body.set('name', val('name'));
+    body.set('phone', val('phone'));
+    body.set('email', val('email'));
+    body.set('company', val('company'));
+    body.set('notes', val('details'));
+    body.set('page', location.origin + location.pathname);
+    body.set('source', 'Website form');
+    body.set('website', val('website'));
+    body.set('elapsed', String(Date.now() - loadedAt));
+    var ctl = 'AbortController' in window ? new AbortController() : null;
+    var timer = ctl ? setTimeout(function () { ctl.abort(); }, 15000) : null;
+    return fetch(SPURTHI_CONFIG.APPS_SCRIPT_URL, {
+      method: 'POST', mode: 'no-cors', body: body, signal: ctl ? ctl.signal : undefined
+    }).then(function () { if (timer) clearTimeout(timer); });
+  }
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    status.hidden = true;
+    var channel = e.submitter ? e.submitter.dataset.channel : 'send';
+    if (!form.checkValidity()) { form.reportValidity(); return; }
+    if (val('website')) { return; } /* honeypot: a person never fills this */
+    var text = enquiryText();
+
+    if (channel === 'email') {
+      location.href = 'mailto:' + SPURTHI_CONFIG.EMAIL + '?subject=' + encodeURIComponent('Packaging enquiry') + '&body=' + encodeURIComponent(text);
+      toast('Email draft opened. Nothing is sent until you send it.');
+      return;
+    }
+    if (Date.now() - loadedAt < SPURTHI_CONFIG.MIN_FILL_MS) { /* time trap */
+      status.textContent = 'Please check your details and press send again.';
+      status.hidden = false;
+      loadedAt = Date.now() - SPURTHI_CONFIG.MIN_FILL_MS;
+      return;
+    }
+    if (!SPURTHI_CONFIG.APPS_SCRIPT_URL) { showSent('ready', text); return; }
+
+    var btn = $('sendBtn');
+    btn.disabled = true;
+    btn.firstChild.nodeValue = 'Sending ';
+    post(text).then(function () { showSent('sent', text); }, function () { showSent('error', text); })
+      .then(function () { btn.disabled = false; btn.firstChild.nodeValue = 'Send enquiry '; });
+  });
+})();
