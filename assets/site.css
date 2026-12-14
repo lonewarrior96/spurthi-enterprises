@@ -519,3 +519,8 @@ a,button,summary,[role=tab],label{touch-action:manipulation}
 .navbtn{padding:8px 12px}.js .menubtn{padding:8px 12px}
 .js .nav .wrap{flex-wrap:wrap}.js .navlinks{flex-basis:100%}
 }
+
+.factory-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:24px 0}
+.factory figcaption{padding:8px 0 0;font-size:13px;color:var(--muted,#6b6459)}
+.factory .photo img{display:block;aspect-ratio:4/3;object-fit:cover}
+@media (max-width:720px){.factory-grid{grid-template-columns:1fr}}
