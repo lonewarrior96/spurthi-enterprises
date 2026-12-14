@@ -87,7 +87,7 @@ var SPURTHI_CONFIG = {
       ctx.push(pr);
     }
     ['l:len', 'w:wid', 'h:hgt'].forEach(function (pair) {
-      var k = pair.split(':'), v = parseInt(q.get(k[0]), 10);
+      var k = pair.split(':'), v = parseFloat(q.get(k[0]));
       if (v > 0 && v < 100000) els[k[1]].value = v;
     });
     if (ctx.length) {
@@ -136,7 +136,7 @@ var SPURTHI_CONFIG = {
 
   function val(n) { return (els[n].value || '').trim(); }
   function sizeText() {
-    return drawing.checked ? 'I will send a drawing' : val('len') + ' × ' + val('wid') + ' × ' + val('hgt') + ' mm (L × W × H)';
+    return drawing.checked ? 'I will send a drawing' : val('len') + ' × ' + val('wid') + ' × ' + val('hgt') + ' cm (L × W × H)';
   }
   function enquiryText() {
     var l = ['Hello Spurthi Enterprises, I would like a quote.',

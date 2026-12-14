@@ -13,7 +13,7 @@ var OWNER_EMAIL = 'spurthienterprises3v@gmail.com';
 var MIN_FILL_MS = 3000;       // faster than this is treated as a robot
 var MAX_FIELD = 2000;         // longest value kept for any field
 
-var COLUMNS = ['Received', 'Source', 'Product', 'Length mm', 'Width mm', 'Height mm', 'Drawing to follow',
+var COLUMNS = ['Received', 'Source', 'Product', 'Length cm', 'Width cm', 'Height cm', 'Drawing to follow',
   'Ply', 'Quantity', 'Printing', 'Name', 'Phone', 'Email', 'Company', 'Notes', 'Page'];
 
 function doPost(e) {
@@ -105,7 +105,7 @@ function esc_(v) {
 }
 
 function rows_(d) {
-  var size = d.drawing === 'Yes' ? 'Drawing to follow' : d.length + ' x ' + d.width + ' x ' + d.height + ' mm (L x W x H)';
+  var size = d.drawing === 'Yes' ? 'Drawing to follow' : d.length + ' x ' + d.width + ' x ' + d.height + ' cm (L x W x H)';
   return [['Product', d.product], ['Box size', size], ['Ply', d.ply], ['Quantity', d.quantity], ['Printing', d.printing],
     ['Name', d.name], ['Phone', d.phone], ['Email', d.email || '-'], ['Company', d.company || '-'],
     ['Notes', d.notes || '-'], ['Page', d.page || '-'], ['Source', d.source]];

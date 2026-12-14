@@ -65,11 +65,11 @@
 </select>
 </div>
 <fieldset>
-<legend>Box size in mm (inside, length × width × height)</legend>
+<legend>Box size in cm (inside, length × width × height)</legend>
 <div class="dims">
-<div><label for="len">Length</label><input id="len" name="len" type="number" inputmode="numeric" enterkeyhint="next" autocomplete="off" min="1" step="1" placeholder="400" required data-err="size-err" data-msg="Enter length, width and height in mm, or choose “I will send a drawing”" aria-describedby="size-err"></div>
-<div><label for="wid">Width</label><input id="wid" name="wid" type="number" inputmode="numeric" enterkeyhint="next" autocomplete="off" min="1" step="1" placeholder="300" required data-err="size-err" data-msg="Enter length, width and height in mm, or choose “I will send a drawing”" aria-describedby="size-err"></div>
-<div><label for="hgt">Height</label><input id="hgt" name="hgt" type="number" inputmode="numeric" enterkeyhint="next" autocomplete="off" min="1" step="1" placeholder="200" required data-err="size-err" data-msg="Enter length, width and height in mm, or choose “I will send a drawing”" aria-describedby="size-err"></div>
+<div><label for="len">Length</label><input id="len" name="len" type="number" inputmode="decimal" enterkeyhint="next" autocomplete="off" min="1" step="0.1" placeholder="40" required data-err="size-err" data-msg="Enter length, width and height in cm, or choose “I will send a drawing”" aria-describedby="size-err"></div>
+<div><label for="wid">Width</label><input id="wid" name="wid" type="number" inputmode="decimal" enterkeyhint="next" autocomplete="off" min="1" step="0.1" placeholder="30" required data-err="size-err" data-msg="Enter length, width and height in cm, or choose “I will send a drawing”" aria-describedby="size-err"></div>
+<div><label for="hgt">Height</label><input id="hgt" name="hgt" type="number" inputmode="decimal" enterkeyhint="next" autocomplete="off" min="1" step="0.1" placeholder="20" required data-err="size-err" data-msg="Enter length, width and height in cm, or choose “I will send a drawing”" aria-describedby="size-err"></div>
 </div>
 <label class="check"><input type="checkbox" id="drawing" name="drawing" value="yes"> I will send a drawing</label>
 <p class="err" id="size-err" hidden></p>
