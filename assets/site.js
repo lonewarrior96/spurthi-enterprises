@@ -4,7 +4,7 @@
    Paste the Google Apps Script web app URL between the quotes (see apps-script/SETUP.md).
    While APPS_SCRIPT_URL is empty, the quote form skips saving and goes straight to WhatsApp. */
 var SPURTHI_CONFIG = {
-  APPS_SCRIPT_URL: '',
+  APPS_SCRIPT_URL: 'https://script.google.com/macros/s/AKfycbzxQDXZ9_S6DjbVbA4jZ-A55Fat_Y8IowblUF3wW8CbzP8E1tUgElo4z3XNeWmJutXv/exec',
   WHATSAPP_NUMBER: '919845141431',
   EMAIL: 'spurthienterprises3v@gmail.com',
   MIN_FILL_MS: 3000
