@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://lonewarrior96.github.io/spurthi-enterprises/sitemap.xml
+Sitemap: https://spurthienterprises.in/sitemap.xml
