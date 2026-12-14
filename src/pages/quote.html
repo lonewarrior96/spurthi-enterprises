@@ -50,7 +50,8 @@ wa: Request a quote
 </div>
 <div>
 <label for="quantity">Quantity</label>
-<input id="quantity" name="quantity" type="number" inputmode="numeric" enterkeyhint="next" autocomplete="off" min="1" step="1" placeholder="For example 1000" required data-msg="Enter the number of boxes you need" aria-describedby="quantity-err">
+<input id="quantity" name="quantity" type="number" inputmode="numeric" enterkeyhint="next" autocomplete="off" min="1" step="1" placeholder="For example 1000" required data-msg="Enter the number of boxes you need" aria-describedby="quantity-hint quantity-err">
+<p class="hint" id="quantity-hint">Minimum order 1,000 boxes, or 250 for large boxes.</p>
 <p class="err" id="quantity-err" hidden></p>
 </div>
 </div>

@@ -527,3 +527,4 @@ a,button,summary,[role=tab],label{touch-action:manipulation}
 .sidestack{display:grid;gap:16px;align-content:start}
 .cardqr img{display:block;width:160px;height:160px;background:#fff;border-radius:8px;padding:6px;margin:12px 0 16px}
 .cardqr .actions{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.quote-form .hint{margin:8px 0 0;font-size:13px;line-height:1.5;color:var(--muted)}
