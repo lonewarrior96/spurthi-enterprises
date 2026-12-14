@@ -524,3 +524,6 @@ a,button,summary,[role=tab],label{touch-action:manipulation}
 .factory figcaption{padding:8px 0 0;font-size:13px;color:var(--muted,#6b6459)}
 .factory .photo img{display:block;aspect-ratio:4/3;object-fit:cover}
 @media (max-width:720px){.factory-grid{grid-template-columns:1fr}}
+.sidestack{display:grid;gap:16px;align-content:start}
+.cardqr img{display:block;width:160px;height:160px;background:#fff;border-radius:8px;padding:6px;margin:12px 0 16px}
+.cardqr .actions{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
