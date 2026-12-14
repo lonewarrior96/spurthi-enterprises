@@ -61,6 +61,10 @@ function doPost(e) {
       name: 'Spurthi website'
     };
     if (d.email) { options.replyTo = d.email; }
+    // Optional private copy: set the script property COPY_TO (Project Settings > Script properties).
+    // Kept out of this file so the address is not published with the website code.
+    var copyTo = PropertiesService.getScriptProperties().getProperty('COPY_TO');
+    if (copyTo) { options.bcc = copyTo; }
     MailApp.sendEmail(options);
   } catch (err) {
     console.error('Email failed: ' + err);
