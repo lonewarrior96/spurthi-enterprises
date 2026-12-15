@@ -34,6 +34,7 @@ BUSINESS = {
     "WA_NUM": "919845141431",
     "EMAIL": "spurthienterprises3v@gmail.com",
     "ADDRESS": "15 Magadi Main Road, Behind Bank of Baroda, Vishwaneedam Post, Siriganda Kaval, Sunkadakatte, Bengaluru, Karnataka 560091",
+    "GOOGLE_URL": "https://www.google.com/maps/place/?q=place_id:ChIJiQDOGdY_rjsR-nFySxhoXps",
     "MAPS_URL": "https://www.google.com/maps/search/?api=1&amp;query=15%20Magadi%20Main%20Road%2C%20Behind%20Bank%20of%20Baroda%2C%20Vishwaneedam%20Post%2C%20Siriganda%20Kaval%2C%20Sunkadakatte%2C%20Bengaluru%2C%20Karnataka%20560091",
 }
 
@@ -106,8 +107,6 @@ def render(text, tokens, where):
 
 
 def jsonld(kind):
-    if kind != "business":
-        return ""
     a = {
         "@type": "PostalAddress",
         "streetAddress": "15 Magadi Main Road, Behind Bank of Baroda, Vishwaneedam Post, Siriganda Kaval, Sunkadakatte",
@@ -138,12 +137,19 @@ def jsonld(kind):
                 "email": BUSINESS["EMAIL"],
                 "telephone": BUSINESS["PHONE_TEL"],
                 "address": a,
+                "openingHoursSpecification": [{
+                    "@type": "OpeningHoursSpecification",
+                    "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+                    "opens": "08:30",
+                    "closes": "18:30",
+                }],
+                "hasMap": BUSINESS["GOOGLE_URL"],
+                "sameAs": [BUSINESS["GOOGLE_URL"]],
                 "parentOrganization": {"@id": SITE_URL + "/#organization"},
             },
         ],
     }
-    return ('<!-- OWNER: add openingHoursSpecification, geo coordinates and areaServed here once working hours and the service area are confirmed. -->\n'
-            '<script type="application/ld+json">' + json.dumps(graph, ensure_ascii=False, separators=(",", ":")) + "</script>")
+    return ('<script type="application/ld+json">' + json.dumps(graph, ensure_ascii=False, separators=(",", ":")) + "</script>")
 
 
 def main():
@@ -207,6 +213,7 @@ def main():
         if not is404 and "noindex" not in pg.get("robots", ""):
             sitemap.append((url, pg.get("priority", "0.6")))
 
+    sitemap.append((SITE_URL + "/card/", "0.5"))  # standalone page, not built from src/pages
     sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
     for u, pr in sitemap:
         sm.append(f"<url><loc>{u}</loc><priority>{pr}</priority></url>")

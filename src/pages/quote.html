@@ -33,7 +33,8 @@ wa: Request a quote
 <div><label for="wid">Width</label><input id="wid" name="wid" type="number" inputmode="decimal" enterkeyhint="next" autocomplete="off" min="1" step="0.1" placeholder="30" required data-err="size-err" data-msg="Enter length, width and height in cm, or choose “I will send a drawing”" aria-describedby="size-err"></div>
 <div><label for="hgt">Height</label><input id="hgt" name="hgt" type="number" inputmode="decimal" enterkeyhint="next" autocomplete="off" min="1" step="0.1" placeholder="20" required data-err="size-err" data-msg="Enter length, width and height in cm, or choose “I will send a drawing”" aria-describedby="size-err"></div>
 </div>
-<label class="check"><input type="checkbox" id="drawing" name="drawing" value="yes"> I will send a drawing</label>
+<label class="check"><input type="checkbox" id="drawing" name="drawing" value="yes" aria-describedby="drawing-hint"> I will send a drawing</label>
+<p class="hint" id="drawing-hint">After you send this, WhatsApp the drawing to <a href="https://wa.me/{{WA_NUM}}" target="_blank" rel="noopener">{{PHONE_DISPLAY}}</a>.</p>
 <p class="err" id="size-err" hidden></p>
 </fieldset>
 <div class="pair">

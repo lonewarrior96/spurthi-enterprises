@@ -7,6 +7,7 @@ var SPURTHI_CONFIG = {
   APPS_SCRIPT_URL: 'https://script.google.com/macros/s/AKfycbzxQDXZ9_S6DjbVbA4jZ-A55Fat_Y8IowblUF3wW8CbzP8E1tUgElo4z3XNeWmJutXv/exec',
   WHATSAPP_NUMBER: '919845141431',
   EMAIL: 'spurthienterprises3v@gmail.com',
+  PHONE_DISPLAY: '+91 98451 41431',
   MIN_FILL_MS: 3000
 };
 
@@ -161,6 +162,7 @@ var SPURTHI_CONFIG = {
       error: 'Please send the same details on WhatsApp or by email instead.'
     }[kind];
     $('sentTitle').textContent = title;
+    if (drawing.checked) lead += ' Please WhatsApp your drawing to ' + SPURTHI_CONFIG.PHONE_DISPLAY + ' so we can quote.';
     $('sentText').textContent = lead;
     $('sentMsg').textContent = text;
     $('waBtn').href = 'https://wa.me/' + SPURTHI_CONFIG.WHATSAPP_NUMBER + '?text=' + encodeURIComponent(text);
@@ -205,8 +207,12 @@ var SPURTHI_CONFIG = {
     var ctl = 'AbortController' in window ? new AbortController() : null;
     var timer = ctl ? setTimeout(function () { ctl.abort(); }, 15000) : null;
     return fetch(SPURTHI_CONFIG.APPS_SCRIPT_URL, {
-      method: 'POST', mode: 'no-cors', body: body, signal: ctl ? ctl.signal : undefined
-    }).then(function () { if (timer) clearTimeout(timer); });
+      method: 'POST', body: body, signal: ctl ? ctl.signal : undefined
+    }).then(function (r) { return r.text(); }).then(function (t) {
+      if (timer) clearTimeout(timer);
+      /* the script answers 'ok' only after the enquiry row is saved */
+      if (t.trim() !== 'ok') throw new Error('not saved');
+    });
   }
 
   form.addEventListener('submit', function (e) {
