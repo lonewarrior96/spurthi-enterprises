@@ -17,6 +17,26 @@ var SPURTHI_CONFIG = {
   var reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
   var loadedAt = Date.now();
 
+  /* Visitor counts: daily totals per page and per contact click, sent to the same Apps Script.
+     No cookies, no IDs, nothing about the visitor. Only counted on the real domain. */
+  var countOn = SPURTHI_CONFIG.APPS_SCRIPT_URL && location.hostname === 'spurthienterprises.in' && !navigator.webdriver;
+  var count = function (event) {
+    if (!countOn) return;
+    var b = new URLSearchParams({ event: event, path: location.pathname.toLowerCase() });
+    if (!(navigator.sendBeacon && navigator.sendBeacon(SPURTHI_CONFIG.APPS_SCRIPT_URL, b))) {
+      fetch(SPURTHI_CONFIG.APPS_SCRIPT_URL, { method: 'POST', body: b, mode: 'no-cors', keepalive: true }).catch(function () {});
+    }
+  };
+  count('page_open');
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href]');
+    if (!a) return;
+    var h = a.getAttribute('href');
+    if (/^https:\/\/(wa\.me|api\.whatsapp\.com)\//.test(h)) count('whatsapp_click');
+    else if (/^tel:/.test(h)) count('call_click');
+    else if (/^mailto:/.test(h)) count('email_click');
+  }, true);
+
   /* Mobile menu */
   var mb = $('menubtn'), nl = $('navlinks');
   if (mb && nl) {

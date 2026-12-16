@@ -79,3 +79,9 @@ The web app URL stays the same, so the website does not need to change.
 - The form has two protections against robots: a hidden field and a minimum time to fill the form. Genuine visitors do not notice them.
 - The sheet belongs to the Spurthi account. To share it, use the **Share** button at the top right of the sheet.
 - To record enquiries from other sources (phone, WhatsApp, IndiaMART), add rows by hand and write the source in the `Source` column.
+
+## Visitor counts
+
+The same script also counts visits. The website sends one small message per page opened and per WhatsApp, call or email click. The script adds 1 to a row in a sheet tab called **Counts** (Day, Event, Page, Count). It stores no cookies, no IP address and nothing about the visitor. Counting only runs on spurthienterprises.in, so local previews are not counted.
+
+After changing `Code.gs`, deploy a new version (steps above under "Manage deployments"), so the web app URL stays the same.
