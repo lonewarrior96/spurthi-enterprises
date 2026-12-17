@@ -79,3 +79,14 @@ The web app URL stays the same, so the website does not need to change.
 - The form has two protections against robots: a hidden field and a minimum time to fill the form. Genuine visitors do not notice them.
 - The sheet belongs to the Spurthi account. To share it, use the **Share** button at the top right of the sheet.
 - To record enquiries from other sources (phone, WhatsApp, IndiaMART), add rows by hand and write the source in the `Source` column.
+
+## Visitor counts
+
+The same script also counts visits. The website sends one small message per page opened and per WhatsApp, call or email click. The script adds 1 to a row in a sheet tab called **Counts** (Day, Event, Page, Source, Device, Count). It stores no cookies, no IP address and nothing about the visitor.
+
+- **Source** is where the visit came from: `qr` (the printed card QR), `nfc` (an NFC tag), `google`, `whatsapp`, `linkedin`, `justdial`, `indiamart`, `other-site`, `internal` (a click inside the site) or `direct` (typed or no referrer).
+- To tag a new channel, add `?src=name` to the link, for example `https://spurthienterprises.in/card/?src=nfc` on an NFC tag or `?src=flyer` on a printed flyer. The tag is removed from the address bar after it is read, so shared links do not carry it.
+- **Device** is `phone`, `tablet` or `computer`.
+- If an older Counts tab exists with only 4 columns, rename or delete it before deploying, so the new 6-column tab is created. Counting only runs on spurthienterprises.in, so local previews are not counted.
+
+After changing `Code.gs`, deploy a new version (steps above under "Manage deployments"), so the web app URL stays the same.

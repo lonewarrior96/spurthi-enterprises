@@ -19,6 +19,9 @@ var COLUMNS = ['Received', 'Source', 'Product', 'Length cm', 'Width cm', 'Height
 function doPost(e) {
   var p = (e && e.parameter) || {};
 
+  // Visitor counts: one number per day, event and page. No cookies, no IP, nothing about the person.
+  if (p.event) { countEvent_(p.event, p.path, p.source, p.device); return reply_('ok'); }
+
   // Robot checks. Reply as if it worked so a robot learns nothing.
   if (clean_(p.website) !== '') { return reply_('ok'); }
   var elapsed = Number(p.elapsed);
@@ -70,6 +73,42 @@ function doPost(e) {
     console.error('Email failed: ' + err);
   }
   return reply_('ok');
+}
+
+var COUNT_SHEET = 'Counts';
+var COUNT_EVENTS = { page_open: 1, whatsapp_click: 1, call_click: 1, email_click: 1 };
+
+function countEvent_(event, path, source, device) {
+  event = clean_(event);
+  if (!COUNT_EVENTS[event]) { return; }
+  path = clean_(path).slice(0, 60);
+  if (!/^\/[a-z0-9\-\/]*$/.test(path)) { path = '/other'; }
+  source = clean_(source).toLowerCase(); if (!/^[a-z0-9.\-]{1,20}$/.test(source)) { source = 'unknown'; }
+  device = clean_(device).toLowerCase(); if (!/^(phone|tablet|computer)$/.test(device)) { device = 'unknown'; }
+  var day = Utilities.formatDate(new Date(), 'Asia/Kolkata', 'yyyy-MM-dd');
+  var lock = LockService.getScriptLock();
+  lock.waitLock(20000);
+  try {
+    var ss = SHEET_ID ? SpreadsheetApp.openById(SHEET_ID) : SpreadsheetApp.getActiveSpreadsheet();
+    var sh = ss.getSheetByName(COUNT_SHEET);
+    if (!sh) { sh = ss.insertSheet(COUNT_SHEET); sh.appendRow(['Day', 'Event', 'Page', 'Source', 'Device', 'Count']); sh.setFrozenRows(1); }
+    // Today's rows are always at the bottom, so only the last 300 rows are searched.
+    var last = sh.getLastRow(), from = Math.max(2, last - 299);
+    if (last >= 2) {
+      var rows = sh.getRange(from, 1, last - from + 1, 6).getDisplayValues();
+      for (var i = rows.length - 1; i >= 0; i--) {
+        if (rows[i][0] === day && rows[i][1] === event && rows[i][2] === path && rows[i][3] === source && rows[i][4] === device) {
+          var cell = sh.getRange(from + i, 6);
+          cell.setValue(Number(cell.getValue()) + 1);
+          return;
+        }
+      }
+    }
+    sh.appendRow([day, event, path, source, device, 1]);
+    sh.getRange(sh.getLastRow(), 1).setNumberFormat('@');
+  } finally {
+    lock.releaseLock();
+  }
 }
 
 function doGet() { return reply_('Spurthi enquiry form is running'); }

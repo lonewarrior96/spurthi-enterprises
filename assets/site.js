@@ -17,6 +17,44 @@ var SPURTHI_CONFIG = {
   var reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
   var loadedAt = Date.now();
 
+  /* Visitor counts: daily totals per page and per contact click, sent to the same Apps Script.
+     No cookies, no IDs, nothing about the visitor. Only counted on the real domain. */
+  var countOn = SPURTHI_CONFIG.APPS_SCRIPT_URL && location.hostname === 'spurthienterprises.in' && !navigator.webdriver;
+  /* Where the visit came from, as a coarse label only: a ?src= tag (qr, nfc...) or the referring site's name. */
+  var source = (function () {
+    var q = new URLSearchParams(location.search), tag = (q.get('src') || '').toLowerCase();
+    if (tag) {
+      q.delete('src');
+      var rest = q.toString();
+      history.replaceState(null, '', location.pathname + (rest ? '?' + rest : '') + location.hash);
+      return /^[a-z0-9-]{1,20}$/.test(tag) ? tag : 'other-tag';
+    }
+    var r = '';
+    try { r = document.referrer ? new URL(document.referrer).hostname.replace(/^www\./, '') : ''; } catch (e) {}
+    if (!r) return 'direct';
+    if (r === location.hostname) return 'internal';
+    var known = { google: 'google', bing: 'bing', whatsapp: 'whatsapp', linkedin: 'linkedin', facebook: 'facebook', instagram: 'instagram', justdial: 'justdial', indiamart: 'indiamart', 'duckduckgo': 'duckduckgo', 't.co': 'x', 'lnkd.in': 'linkedin' };
+    for (var k in known) { if (r.indexOf(k) !== -1) return known[k]; }
+    return 'other-site';
+  })();
+  var device = /iPad|Tablet/i.test(navigator.userAgent) ? 'tablet' : (/Mobi|Android|iPhone/i.test(navigator.userAgent) ? 'phone' : 'computer');
+  var count = function (event) {
+    if (!countOn) return;
+    var b = new URLSearchParams({ event: event, path: location.pathname.toLowerCase(), source: source, device: device });
+    if (!(navigator.sendBeacon && navigator.sendBeacon(SPURTHI_CONFIG.APPS_SCRIPT_URL, b))) {
+      fetch(SPURTHI_CONFIG.APPS_SCRIPT_URL, { method: 'POST', body: b, mode: 'no-cors', keepalive: true }).catch(function () {});
+    }
+  };
+  count('page_open');
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href]');
+    if (!a) return;
+    var h = a.getAttribute('href');
+    if (/^https:\/\/(wa\.me|api\.whatsapp\.com)\//.test(h)) count('whatsapp_click');
+    else if (/^tel:/.test(h)) count('call_click');
+    else if (/^mailto:/.test(h)) count('email_click');
+  }, true);
+
   /* Mobile menu */
   var mb = $('menubtn'), nl = $('navlinks');
   if (mb && nl) {
